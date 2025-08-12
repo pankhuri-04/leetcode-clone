@@ -1,4 +1,4 @@
-# CodeChallenge Hub - Fullstack (Frontend + Mock Backend)
+# CodeChallenge Hub - Fullstack (Frontend +Backend)
 
 This repo contains a React frontend and a Node/Express mock backend that simulates running solutions.
 

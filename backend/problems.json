@@ -1,0 +1,69 @@
+[
+  {
+    "id": 1,
+    "title": "Two Sum",
+    "difficulty": "Easy",
+    "tags": [
+      "array",
+      "hash-table"
+    ],
+    "description": "Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.",
+    "examples": [
+      {
+        "input": "nums = [2,7,11,15], target = 9",
+        "output": "[0,1]"
+      }
+    ],
+    "template": "function twoSum(nums, target){\n  const map = new Map();\n  for(let i=0;i<nums.length;i++){\n    const need = target - nums[i];\n    if(map.has(need)) return [map.get(need), i];\n    map.set(nums[i], i);\n  }\n  return [];\n}"
+  },
+  {
+    "id": 2,
+    "title": "Valid Parentheses",
+    "difficulty": "Easy",
+    "tags": [
+      "stack",
+      "string"
+    ],
+    "description": "Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid.",
+    "examples": [
+      {
+        "input": "s = \"()\"",
+        "output": "true"
+      }
+    ],
+    "template": "function isValid(s){\n  const st = [];\n  const map = {')':'(',']':'[','}':'{'};\n  for(const c of s){\n    if('([{'.includes(c)) st.push(c); else { if(map[c] !== st.pop()) return false; }\n  }\n  return st.length===0;\n}"
+  },
+  {
+    "id": 3,
+    "title": "Reverse Integer",
+    "difficulty": "Medium",
+    "tags": [
+      "math"
+    ],
+    "description": "Given a signed 32-bit integer x, return x with its digits reversed.",
+    "examples": [
+      {
+        "input": "x = 123",
+        "output": "321"
+      }
+    ],
+    "template": "function reverseInteger(x){\n  const s = Math.sign(x) * String(Math.abs(x)).split('').reverse().join('');\n  const num = Number(s);\n  if(num < -2147483648 || num > 2147483647) return 0;\n  return num;\n}"
+  },
+  {
+    "id": 4,
+    "title": "Add Two Numbers (Simplified)",
+    "difficulty": "Hard",
+    "tags": [
+      "linked-list",
+      "math"
+    ],
+    "description": "Given two arrays representing digits of two non-negative integers in reverse order, return an array of digits representing their sum in reverse order.",
+    "examples": [
+      {
+        "input": "l1 = [2,4,3], l2 = [5,6,4]",
+        "output": "[7,0,8]"
+      }
+    ],
+    "template": "function addTwoNumbers(l1, l2){\n  const res=[]; let carry=0; let i=0; while(i<l1.length||i<l2.length||carry){ const a=i<l1.length?l1[i]:0; const b=i<l2.length?l2[i]:0; const sum=a+b+carry; res.push(sum%10); carry=Math.floor(sum/10); i++; } return res; }\n"
+  }
+]
